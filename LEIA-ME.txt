@@ -1,0 +1,48 @@
+KODA FALTAS PRODUTO | v1.5.1
+Base evoluída: v1.4.2 (referência funcional v1.4.1 + atualização 1.4.2).
+
+ARQUIVOS
+- index.html: aplicação completa.
+- sw.js: cache PWA v1.5.1.
+- manifest.webmanifest: identificação PWA.
+- firestore.rules: regras de isolamento por UID (mantidas).
+- LICENSE.txt: licença existente (mantida).
+
+NOVIDADES v1.5.1
+1. Compartilhamento: usa o menu nativo do aparelho (Web Share API). Depois de retornar do compartilhamento, o usuário confirma se conseguiu enviar. Somente então os itens do snapshot são arquivados e removidos da lista. Se cancelar ou não confirmar, a lista permanece. Em aparelhos sem compartilhamento, o sistema copia o texto e solicita confirmação manual. A API não confirma entrega/leitura no WhatsApp.
+2. Histórico: nova área com filtros por mês, categoria e tipo de envio (WhatsApp/PDF), além de impressão/exportação do histórico. Registros antigos sem tipo identificado aparecem como anteriores e não são classificados artificialmente.
+3. Indicadores: últimos 30 dias, calculados a partir de solicitações arquivadas e eventos de reposição registrados.
+4. Reposição: ação “Reposto” na lista registra a data e remove o produto da lista ativa.
+5. Relatórios: PDF/impressão completo, por categoria (lista atual) e histórico. Os PDFs incluem identificação opcional do estabelecimento/responsável e observação padrão.
+6. Personalização: nome do estabelecimento, responsável e observação padrão são salvos nas configurações da conta/estado local.
+
+MANTIDO DA BASE
+- Firebase Authentication (e-mail/senha) e recuperação por link.
+- Firestore em users/{UID}/app/state e regras existentes de isolamento por UID.
+- IndexedDB offline-first, sincronização e backup JSON.
+- Catálogo, categorias, cores, lixeira, agrupamento manual/sugestões e proteção contra duplicidade.
+- PDF de solicitação preserva a ordem da lista; mensagem WhatsApp segue a ordenação alfabética definida na base.
+
+TESTES EXECUTADOS NESTA PREPARAÇÃO
+- Verificação de sintaxe do módulo JavaScript com Node.js: aprovada.
+- Validação estrutural do manifesto PWA: será incluída na conferência do pacote.
+- Verificação de existência dos elementos principais da nova interface: aprovada.
+
+LIMITES DE VALIDAÇÃO
+- Não foi possível testar login real, Firestore, sincronização entre dispositivos, compartilhamento em WhatsApp ou impressão PDF em um aparelho com a conta do usuário. Esses testes devem ser feitos no ambiente real.
+- O botão de compartilhamento não tem como comprovar que a mensagem foi entregue/lida. A limpeza exige confirmação manual após o usuário voltar do compartilhamento.
+- Indicadores de reposição começam a contar a partir dos eventos registrados na v1.5.1; o histórico antigo não permite inferir reposições.
+- Relatório por categoria considera a lista atual. O histórico possui relatório separado.
+
+FIREBASE
+A configuração Firebase e firestore.rules foram preservadas. Não é necessária alteração de regras para os novos campos, pois eles permanecem dentro do documento state já autorizado ao próprio UID.
+
+ATUALIZAÇÃO
+Substitua os arquivos do projeto pelo conteúdo deste ZIP no repositório/deploy. Faça backup JSON antes do primeiro teste. Depois de publicar, feche completamente o PWA e abra novamente para que o Service Worker v1.5.1 atualize o cache.
+
+
+ATUALIZAÇÃO v1.5.1 — AJUSTES VISUAIS
+- Foto de perfil e atalho do perfil com recorte circular preenchido.
+- Contador da lixeira reposicionado acima do ícone, sem corte e com leitura completa (até 99+).
+- Estado da conta destacado em verde quando conectado e vermelho quando desconectado.
+- E-mail da conta exibido em cor de destaque.

@@ -1,0 +1,21 @@
+KODA SISTEMAS — LICENÇA PROPRIETÁRIA
+
+Copyright (c) 2026 KODA Sistemas. Todos os direitos reservados.
+
+Este repositório é disponibilizado publicamente apenas para consulta do código-fonte.
+A disponibilização pública não concede licença para copiar, modificar, adaptar,
+redistribuir, sublicenciar, comercializar, publicar versões derivadas ou utilizar
+este código, no todo ou em parte, sem autorização prévia e expressa por escrito
+do titular dos direitos autorais.
+
+O acesso ao aplicativo publicado para uso final não transfere qualquer direito
+sobre o código-fonte, marca, identidade visual, estrutura, documentação ou demais
+ativos do KODA Sistemas.
+
+Para solicitar autorização de uso, integração, distribuição ou licenciamento,
+entre em contato com o titular do projeto.
+
+AVISO: esta licença estabelece restrições jurídicas, mas não impede tecnicamente
+que visitantes de um repositório público visualizem, baixem ou criem forks do
+código. Para impedir o acesso técnico ao código-fonte, o repositório deve ser
+configurado como privado.
